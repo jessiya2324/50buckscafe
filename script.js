@@ -17,6 +17,7 @@ function closeMenu() {
   menuToggle.setAttribute("aria-label", "Open mobile menu");
   navigation.classList.remove("is-open");
   document.body.classList.remove("menu-open");
+  document.documentElement.classList.remove("menu-open");
 }
 
 if (menuToggle && navigation) {
@@ -26,6 +27,7 @@ if (menuToggle && navigation) {
     menuToggle.setAttribute("aria-label", isOpen ? "Open mobile menu" : "Close mobile menu");
     navigation.classList.toggle("is-open", !isOpen);
     document.body.classList.toggle("menu-open", !isOpen);
+    document.documentElement.classList.toggle("menu-open", !isOpen);
   });
 
   navigation.querySelectorAll("a").forEach((link) => {
@@ -59,6 +61,10 @@ document.addEventListener("click", (event) => {
   document.body.classList.add("is-leaving");
   const navigationDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : isMenuNavigation ? 240 : 430;
   window.setTimeout(() => window.location.assign(destination.href), navigationDelay);
+});
+
+document.querySelectorAll("main section :is(h1, h2)").forEach((heading) => {
+  if (!heading.closest("[data-reveal]")) heading.dataset.reveal = "fade-up";
 });
 
 const revealElements = document.querySelectorAll("[data-reveal]");
